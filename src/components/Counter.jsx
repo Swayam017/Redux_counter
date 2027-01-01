@@ -59,6 +59,14 @@ function Counter() {
         <button onClick={handleDecrementByTwo}>
           Decrement by 2
         </button>
+
+        <button onClick={() => dispatch({ type: "INCREMENTBY5" })}>
+          IncrementBy5
+        </button>
+
+        <button onClick={() => dispatch({ type: "DECREMENTBY5" })}>
+          DecrementBy5
+        </button>
       </div>
 
       <button className="reset-button" onClick={handleReset}>

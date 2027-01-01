@@ -35,6 +35,18 @@ const counterReducer = (state = initialState, action) => {
         count: state.count - 2
       };
 
+      case "INCREMENTBY5":
+        return {
+            ...state,
+            count: state.count + 5
+        };
+
+        case "DECREMENTBY5":
+        return {
+            ...state,
+            count: state.count - 5
+        };
+
       case "reset":
         return {
             ...state,
