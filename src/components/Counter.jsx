@@ -1,77 +1,74 @@
 import { useSelector, useDispatch } from "react-redux";
 
+import {
+  increment,
+  decrement,
+  incrementBy2,
+  decrementBy2,
+  incrementBy5,
+  decrementBy5,
+  reset
+} from "../redux/counterSlice";
+
 function Counter() {
-  const count = useSelector((state) => state.count);
+  const count = useSelector(
+    (state) => state.counter.count
+  );
+
   const dispatch = useDispatch();
 
-  const handleIncrement = () => {
-    dispatch({ type: "increment" });
-  };
-
-  const handleDecrement = () => {
-    dispatch({ type: "decrement" });
-  };
-
-  const handleIncrementByFive = () => {
-    dispatch({
-      type: "incrementByFive",
-      payload: 5
-    });
-  };
-
-  const handleIncrementByTwo = () => {
-    dispatch({ type: "INCREMENTBY2" });
-  };
-
-  const handleDecrementByTwo = () => {
-    dispatch({ type: "DECREMENTBY2" });
-  };
-
-  const handleReset = () => {
-    dispatch({ type: "reset" });
-  };
-
   return (
-    <div className="counter-card">
-      <h1>Redux Counter</h1>
+    <div className="counter-container">
 
-      <p className="counter-label">Current Count</p>
+      <div className="counter-card">
 
-      <h2 className="counter-value">{count}</h2>
+        <h1>Redux Counter</h1>
 
-      <div className="button-group">
-        <button onClick={handleIncrement}>
-          Increment (+1)
-        </button>
+        <p className="counter-label">
+          Current Count
+        </p>
 
-        <button onClick={handleDecrement}>
-          Decrement (-1)
-        </button>
+        <h2 className="counter-value">
+          {count}
+        </h2>
 
-        <button onClick={handleIncrementByFive}>
-          Increment by 5
-        </button>
+        <div className="button-group">
 
-        <button onClick={handleIncrementByTwo}>
-          Increment by 2
-        </button>
+          <button onClick={() => dispatch(increment())}>
+            Increment (+1)
+          </button>
 
-        <button onClick={handleDecrementByTwo}>
-          Decrement by 2
-        </button>
+          <button onClick={() => dispatch(decrement())}>
+            Decrement (-1)
+          </button>
 
-        <button onClick={() => dispatch({ type: "INCREMENTBY5" })}>
-          IncrementBy5
-        </button>
+          <button onClick={() => dispatch(incrementBy2())}>
+            IncrementBy2 (+2)
+          </button>
 
-        <button onClick={() => dispatch({ type: "DECREMENTBY5" })}>
-          DecrementBy5
-        </button>
+          <button onClick={() => dispatch(decrementBy2())}>
+            DecrementBy2 (-2)
+          </button>
+
+          <button onClick={() => dispatch(incrementBy5())}>
+            IncrementBy5 (+5)
+          </button>
+
+          <button onClick={() => dispatch(decrementBy5())}>
+            DecrementBy5 (-5)
+          </button>
+
+          <button
+            className="reset-btn"
+            onClick={() => dispatch(reset())}
+          >
+            Reset
+          </button>
+
+        </div>
+
       </div>
 
-      <button className="reset-button" onClick={handleReset}>
-        Reset
-      </button>
     </div>
   );
 }

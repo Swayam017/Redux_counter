@@ -1,6 +1,13 @@
-import { legacy_createStore as createStore } from "redux";
-import counterReducer from "./counterReducer";
+import { configureStore } from "@reduxjs/toolkit";
 
-const store = createStore(counterReducer);
+import authReducer from "./authSlice";
+import counterReducer from "./counterSlice";
+
+const store = configureStore({
+  reducer: {
+    auth: authReducer,
+    counter: counterReducer
+  }
+});
 
 export default store;
