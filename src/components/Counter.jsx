@@ -1,24 +1,15 @@
-
 import { useSelector, useDispatch } from "react-redux";
 
 function Counter() {
-
-  // Subscribe to the counter value
   const count = useSelector((state) => state.count);
-
-  // Get dispatch function
   const dispatch = useDispatch();
 
   const handleIncrement = () => {
-    dispatch({
-      type: "increment"
-    });
+    dispatch({ type: "increment" });
   };
 
   const handleDecrement = () => {
-    dispatch({
-      type: "decrement"
-    });
+    dispatch({ type: "decrement" });
   };
 
   const handleIncrementByFive = () => {
@@ -28,9 +19,20 @@ function Counter() {
     });
   };
 
+  const handleIncrementByTwo = () => {
+    dispatch({ type: "INCREMENTBY2" });
+  };
+
+  const handleDecrementByTwo = () => {
+    dispatch({ type: "DECREMENTBY2" });
+  };
+
+  const handleReset = () => {
+    dispatch({ type: "reset" });
+  };
+
   return (
     <div className="counter-card">
-
       <h1>Redux Counter</h1>
 
       <p className="counter-label">Current Count</p>
@@ -38,7 +40,6 @@ function Counter() {
       <h2 className="counter-value">{count}</h2>
 
       <div className="button-group">
-
         <button onClick={handleIncrement}>
           Increment (+1)
         </button>
@@ -51,15 +52,18 @@ function Counter() {
           Increment by 5
         </button>
 
+        <button onClick={handleIncrementByTwo}>
+          Increment by 2
+        </button>
+
+        <button onClick={handleDecrementByTwo}>
+          Decrement by 2
+        </button>
       </div>
 
-      <button
-        className="reset-button"
-        onClick={() => dispatch({ type: "reset" })}
-      >
+      <button className="reset-button" onClick={handleReset}>
         Reset
       </button>
-
     </div>
   );
 }

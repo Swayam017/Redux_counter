@@ -23,6 +23,18 @@ const counterReducer = (state = initialState, action) => {
         count: state.count + action.payload
       };
 
+    case "INCREMENTBY2":
+      return {
+        ...state,
+        count: state.count + 2
+      };
+
+    case "DECREMENTBY2":
+      return {
+        ...state,
+        count: state.count - 2
+      };
+
       case "reset":
         return {
             ...state,
