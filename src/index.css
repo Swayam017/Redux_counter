@@ -1,0 +1,77 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.counter-card {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.counter-card h1 {
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+.counter-label {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.counter-value {
+  font-size: 55px;
+  color: #2563eb;
+  margin: 15px 0 30px;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.reset-button {
+  margin-top: 15px;
+  width: 100%;
+  background: #64748b;
+}
+
+.reset-button:hover {
+  background: #475569;
+}
